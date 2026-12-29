@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="champagne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff6f8" />
+  <title>Happy Birthday, My Best Friend &amp; My Girl</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ffeaf1'/%3E%3Crect x='14' y='30' width='36' height='22' rx='6' fill='%23f5b4c8'/%3E%3Crect x='14' y='28' width='36' height='9' rx='4' fill='%23fff8fa'/%3E%3Crect x='29' y='15' width='6' height='15' rx='2' fill='%23d87093'/%3E%3Cpath d='M32 6c3 4 4 7 0 10-4-3-3-6 0-10z' fill='%23f6b94e'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient floating confetti & sparkle canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle paper texture -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Reading progress bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scroll-progress-fill"></div>
+  </div>
+
+  <!-- =========================================================
+       WELCOME GIFT-BOX CURTAIN
+       ========================================================= -->
+  <div id="gift-curtain" class="gift-curtain" role="dialog" aria-modal="true" aria-label="Unwrap your birthday surprise">
+    <div class="curtain-glow"></div>
+    <div class="curtain-card">
+      <p class="curtain-eyebrow" id="curtain-eyebrow">a special birthday delivery</p>
+
+      <div class="gift-stage" id="gift-stage">
+        <button id="unwrap-box-btn" class="gift-box-btn" type="button" aria-label="Tap to unwrap your birthday gift">
+          <span class="gift-spark spark-1">&#10022;</span>
+          <span class="gift-spark spark-2">&#10022;</span>
+          <span class="gift-spark spark-3">&#10022;</span>
+          <div class="gift-lid">
+            <div class="gift-bow">
+              <span class="bow-loop bow-left"></span>
+              <span class="bow-loop bow-right"></span>
+              <span class="bow-knot"></span>
+            </div>
+            <div class="gift-lid-ribbon"></div>
+          </div>
+          <div class="gift-base">
+            <div class="gift-base-ribbon-v"></div>
+            <div class="gift-base-ribbon-h"></div>
+          </div>
+        </button>
+      </div>
+
+      <h1 class="curtain-title">Happy Birthday,<br /><em id="curtain-name">My Favorite Person</em></h1>
+      <p class="curtain-sub">To my best friend, my girlfriend, my loudest laugh, and my softest place to land. Tap the bow to unwrap your little birthday world.</p>
+      <div class="curtain-actions">
+        <button id="enter-bday-btn" class="btn-primary" type="button">Unwrap Your Birthday &#10022;</button>
+        <button id="curtain-music-btn" class="btn-ghost" type="button" aria-pressed="false">
+          <span class="music-dot"></span> Birthday Song: Off
+        </button>
+      </div>
+      <p class="curtain-note">standalone keepsake &middot; works offline &middot; made with my whole heart</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STICKY HEADER
+       ========================================================= -->
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Birthday navigation">
+      <a href="#hero" class="brand-mark">
+        <span class="brand-spark">&#10022;</span>
+        <span id="nav-brand-text">happy birthday</span>
+      </a>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#cake">Wish</a></li>
+        <li><a href="#letter">Letter</a></li>
+        <li><a href="#photos">Moments</a></li>
+        <li><a href="#balloons">Balloons</a></li>
+        <li><a href="#gifts">Gifts</a></li>
+        <li><a href="#date-builder">Date Plan</a></li>
+        <li><a href="#finale">Toast</a></li>
+      </ul>
+      <div class="nav-tools">
+        <button id="theme-btn" class="icon-btn" type="button" title="Toggle warm evening glow" aria-label="Toggle reading theme">
+          <span id="theme-icon">&#9790;</span>
+        </button>
+        <button id="music-btn" class="icon-btn" type="button" title="Play Happy Birthday music box" aria-label="Toggle birthday melody" aria-pressed="false">
+          <span>&#9834;</span>
+        </button>
+        <button id="confetti-btn" class="icon-btn pop-btn" type="button" title="Pop birthday confetti" aria-label="Pop birthday confetti">
+          &#10022;
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO CELEBRATION COVER
+         ========================================================= -->
+    <section id="hero" class="hero-section">
+      <!-- Delicate inline bunting flags -->
+      <svg class="bunting bunting-left" viewBox="0 0 280 90" aria-hidden="true">
+        <path d="M-10 8 Q140 78 290 12" fill="none" stroke="#d8a2b5" stroke-width="1.6"/>
+        <polygon points="18,22 52,33 30,58" fill="#fbd7e4"/>
+        <polygon points="62,36 98,44 77,70" fill="#f6e3ce"/>
+        <polygon points="108,46 144,50 126,76" fill="#f5b8cd"/>
+        <polygon points="154,49 190,46 175,74" fill="#fff1f6" stroke="#e4b7c7" stroke-width="0.8"/>
+        <polygon points="200,44 234,36 222,64" fill="#f6e3ce"/>
+        <polygon points="244,32 276,20 268,48" fill="#fbd7e4"/>
+      </svg>
+
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="hero-badge" id="hero-badge">&#10022; celebrating my best friend &amp; my girl &#10022;</span>
+          <h1 class="hero-title">
+            Happy Birthday<br />
+            to the love of<br />
+            <span class="script-gold" id="hero-script-line">my everyday life.</span>
+          </h1>
+          <p class="hero-lead" id="hero-lead">
+            Today the whole world gets to celebrate the day you arrived &mdash; and I get the luckiest front-row seat of all, loving you as my best friend, my girlfriend, my partner in laughter, and my favorite human on earth.
+          </p>
+
+          <div class="hero-pills">
+            <div class="info-pill">
+              <span class="pill-value" id="hero-stat-1">12</span>
+              <span class="pill-label" id="hero-stat-1-label">birthday keepsake frames</span>
+            </div>
+            <div class="info-pill">
+              <span class="pill-value">12</span>
+              <span class="pill-label">balloons to pop</span>
+            </div>
+            <div class="info-pill">
+              <span class="pill-value">4</span>
+              <span class="pill-label">wrapped gifts inside</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#cake" class="btn-primary">Make Your Wish &#127874;</a>
+            <a href="#letter" class="btn-secondary">Read Your Letter</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal delay-1">
+          <div class="hero-polaroid-wrap">
+            <span class="washi washi-a" aria-hidden="true"></span>
+            <span class="washi washi-b" aria-hidden="true"></span>
+            <button class="photo-card hero-photo-card" type="button" data-photo-id="bday-cover" aria-label="Open birthday cover photo">
+              <div class="photo-slot aspect-square" data-photo-slot="bday-cover"></div>
+              <div class="polaroid-foot">
+                <span class="handwritten" id="hero-caption">the birthday girl who owns my whole heart</span>
+                <span class="gold-chip">VIP</span>
+              </div>
+            </button>
+            <div class="hero-float-sticker" id="hero-age-sticker">birthday queen &#10084;</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INTERACTIVE BIRTHDAY CAKE & BLOW-OUT CANDLES
+         ========================================================= -->
+    <section id="cake" class="section-pad cake-section">
+      <div class="container narrow-container">
+        <div class="section-head reveal">
+          <span class="section-tag">Make a Wish</span>
+          <h2 class="section-title">Blow Out Your Candles, My Love</h2>
+          <p class="section-desc">Tap each flame one by one (or use the buttons below) &mdash; once all five go out, your birthday confetti &amp; hidden wish note unlock.</p>
+        </div>
+
+        <div class="cake-card reveal">
+          <div class="cake-stage" id="cake-stage">
+            <!-- 5 Interactive Candles -->
+            <div class="candles-row" id="candles-row" aria-label="Birthday candles"></div>
+
+            <!-- Handcrafted layered pastel pink & cream cake -->
+            <svg class="cake-svg" viewBox="0 0 340 200" aria-hidden="true">
+              <!-- Plate -->
+              <ellipse cx="170" cy="178" rx="146" ry="18" fill="#f7e3ea" stroke="#dfb1c2" stroke-width="2"/>
+              <ellipse cx="170" cy="172" rx="124" ry="12" fill="#fffafd"/>
+              <!-- Bottom tier -->
+              <rect x="58" y="102" width="224" height="68" rx="18" fill="#f8d2e0" stroke="#dc9bb3" stroke-width="2"/>
+              <!-- Bottom frosting drips -->
+              <path d="M58 118 Q74 134 88 118 Q104 138 122 118 Q138 132 156 118 Q172 140 188 118 Q206 134 224 118 Q242 138 258 118 Q272 130 282 118 L282 104 Q282 96 270 96 L70 96 Q58 96 58 104 Z" fill="#fff9fb"/>
+              <!-- Top tier -->
+              <rect x="92" y="48" width="156" height="58" rx="16" fill="#fce4ec" stroke="#dc9bb3" stroke-width="2"/>
+              <!-- Top frosting drips -->
+              <path d="M92 64 Q108 78 122 64 Q138 82 154 64 Q170 76 186 64 Q202 82 218 64 Q234 78 248 64 L248 52 Q248 44 236 44 L104 44 Q92 44 92 52 Z" fill="#ffffff"/>
+              <!-- Champagne pearl border -->
+              <circle cx="80" cy="158" r="5" fill="#f3dfc6" stroke="#d5b38c" stroke-width="1"/>
+              <circle cx="106" cy="161" r="5" fill="#fff5e9" stroke="#d5b38c" stroke-width="1"/>
+              <circle cx="132" cy="163" r="5" fill="#f3dfc6" stroke="#d5b38c" stroke-width="1"/>
+              <circle cx="158" cy="164" r="5" fill="#fff5e9" stroke="#d5b38c" stroke-width="1"/>
+              <circle cx="184" cy="164" r="5" fill="#f3dfc6" stroke="#d5b38c" stroke-width="1"/>
+              <circle cx="210" cy="163" r="5" fill="#fff5e9" stroke="#d5b38c" stroke-width="1"/>
+              <circle cx="236" cy="161" r="5" fill="#f3dfc6" stroke="#d5b38c" stroke-width="1"/>
+              <circle cx="262" cy="158" r="5" fill="#fff5e9" stroke="#d5b38c" stroke-width="1"/>
+              <!-- Mini hearts on bottom tier -->
+              <text x="170" y="146" text-anchor="middle" font-size="18" fill="#cb6389">&#9829; &#9829; &#9829;</text>
+              <!-- Little strawberries / sprinkles on top -->
+              <circle cx="118" cy="54" r="3" fill="#e58ca9"/>
+              <circle cx="144" cy="52" r="2.8" fill="#dfb782"/>
+              <circle cx="196" cy="53" r="3" fill="#e58ca9"/>
+              <circle cx="222" cy="55" r="2.8" fill="#dfb782"/>
+            </svg>
+          </div>
+
+          <p class="cake-status" id="cake-status">5 glowing candles left &mdash; close your eyes and think of a wish first!</p>
+
+          <div class="cake-buttons">
+            <button id="blow-all-btn" class="btn-primary" type="button">Blow Out All Candles</button>
+            <button id="mic-blow-btn" class="btn-secondary" type="button">Use Mic to Blow</button>
+            <button id="relight-btn" class="btn-ghost small-btn" type="button" hidden>Relight Candles</button>
+          </div>
+
+          <div id="wish-unlocked-card" class="wish-unlocked-card" hidden>
+            <span class="wish-kicker">&#10022; wish sent into the stars &#10022;</span>
+            <h3 id="wish-unlocked-title">May this be your softest, happiest, brightest year yet.</h3>
+            <p id="wish-unlocked-text"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         HEARTFELT BIRTHDAY LOVE LETTER
+         ========================================================= -->
+    <section id="letter" class="section-pad letter-section">
+      <div class="container narrow-container">
+        <div class="section-head reveal">
+          <span class="section-tag">From My Whole Heart</span>
+          <h2 class="section-title">Happy Birthday to My Best Friend<br /><em>&amp; My Favorite Girl</em></h2>
+        </div>
+
+        <div class="letter-layout reveal">
+          <article class="letter-paper" id="bday-letter"></article>
+          <div class="side-polaroid">
+            <span class="washi washi-mini" aria-hidden="true"></span>
+            <button class="photo-card mini-card" type="button" data-photo-id="polaroid-gift" aria-label="View keepsake polaroid">
+              <div class="photo-slot aspect-square" data-photo-slot="polaroid-gift"></div>
+              <p class="handwritten mini-cap" id="polaroid-gift-caption">my favorite birthday present is just you</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BIRTHDAY PHOTO BOOTH (SOLO + COUPLE + THROWBACK)
+         ========================================================= -->
+    <section id="photos" class="section-pad photos-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Photo Booth</span>
+          <h2 class="section-title">Frames That Made Loving You Feel Like Magic</h2>
+          <p class="section-desc">Tap any polaroid to open it up with its little birthday note.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter birthday photos">
+          <button class="filter-pill is-active" type="button" data-photo-filter="all">All Frames</button>
+          <button class="filter-pill" type="button" data-photo-filter="solo">Birthday Girl</button>
+          <button class="filter-pill" type="button" data-photo-filter="couple">Us Together</button>
+          <button class="filter-pill" type="button" data-photo-filter="throwback">Throwback</button>
+        </div>
+
+        <div class="photo-grid" id="photo-grid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         12 BALLOONS TO POP ("REASONS I'M GLAD YOU WERE BORN")
+         ========================================================= -->
+    <section id="balloons" class="section-pad balloons-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Interactive Surprise</span>
+          <h2 class="section-title">Pop the Balloons: 12 Reasons I&rsquo;m Glad You Were Born</h2>
+          <p class="section-desc">Go ahead &mdash; pop every single pastel balloon to uncover a tiny note tucked inside.</p>
+        </div>
+
+        <div class="balloon-progress reveal">
+          <span id="balloon-count-label">0 of 12 balloons popped</span>
+          <button id="pop-reset-btn" class="text-btn" type="button">Refill balloons</button>
+        </div>
+
+        <div class="balloons-grid reveal" id="balloons-grid"></div>
+
+        <div class="balloon-note-banner reveal" id="balloon-note-banner" aria-live="polite">
+          <span class="banner-tag" id="banner-tag">tap any balloon above</span>
+          <p id="banner-text">Every balloon hides one honest reason this world is ten times warmer with you in it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4 WRAPPED BIRTHDAY GIFTS
+         ========================================================= -->
+    <section id="gifts" class="section-pad gifts-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Pick a Present</span>
+          <h2 class="section-title">Four Little Digital Gifts, Wrapped Just for You</h2>
+          <p class="section-desc">Tap any ribbon-wrapped box to tear the wrapping paper and see what&rsquo;s inside.</p>
+        </div>
+
+        <div class="gifts-grid reveal" id="gifts-grid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BUILD YOUR DREAM BIRTHDAY DATE PICKER
+         ========================================================= -->
+    <section id="date-builder" class="section-pad date-section">
+      <div class="container narrow-container">
+        <div class="section-head reveal">
+          <span class="section-tag">Your Birthday, Your Rules</span>
+          <h2 class="section-title">Build Your Dream Birthday Date Ticket</h2>
+          <p class="section-desc">Pick one option from each row to generate your official birthday ticket &mdash; save it or copy it straight back to me and I&rsquo;ll make it happen.</p>
+        </div>
+
+        <div class="date-card reveal">
+          <div id="date-options-area"></div>
+
+          <div class="date-ticket" id="date-ticket">
+            <div class="ticket-head">
+              <span>ADMIT TWO &middot; BIRTHDAY EDITION</span>
+              <span class="ticket-star">&#10022;</span>
+            </div>
+            <h3 class="ticket-title" id="ticket-summary-title">Your Custom Birthday Plan</h3>
+            <ul class="ticket-list" id="ticket-summary-list"></ul>
+            <p class="ticket-foot">Valid anytime &middot; Zero budget stress &middot; 100% spoiled girlfriend treatment included</p>
+          </div>
+
+          <div class="date-actions">
+            <button id="save-date-btn" class="btn-primary" type="button">Lock In My Plan &#10084;</button>
+            <button id="copy-date-btn" class="btn-secondary" type="button">Copy Plan to Text Me</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CLOSING TOAST & REPLY BOX
+         ========================================================= -->
+    <section id="finale" class="section-pad finale-section">
+      <div class="container narrow-container">
+        <div class="section-head reveal">
+          <span class="section-tag">A Toast to Your New Year</span>
+          <h2 class="section-title">To Every Tomorrow We Get to Share</h2>
+        </div>
+
+        <article class="toast-letter reveal" id="closing-toast"></article>
+
+        <div class="finale-photo-wrap reveal">
+          <button class="photo-card finale-photo-card" type="button" data-photo-id="bday-finale" aria-label="View closing birthday photo">
+            <div class="photo-slot aspect-wide" data-photo-slot="bday-finale"></div>
+            <div class="polaroid-foot">
+              <span class="handwritten" id="finale-caption">happy birthday to my favorite person in every room</span>
+              <span class="gold-chip">&#10084;</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="reply-card reveal">
+          <span class="section-tag">Birthday Guestbook</span>
+          <h3 class="reply-title">Leave Your Birthday Wish or Note Here</h3>
+          <p class="reply-desc">Write your reaction, a wish you want to remember next year, or a note straight back to me.</p>
+          <textarea id="reply-box" class="reply-box" rows="4" placeholder="Okay my love, I just opened my birthday website and..."></textarea>
+          <div class="reply-actions">
+            <button id="save-reply-btn" class="btn-primary" type="button">Save My Birthday Note</button>
+            <button id="copy-reply-btn" class="btn-secondary" type="button">Copy to Send Me</button>
+          </div>
+          <div id="saved-reply" class="saved-reply" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-script" id="footer-sign">Happy birthday, my best friend and my love.</p>
+    <p class="footer-meta">100% standalone &middot; works offline anywhere &middot; built without external libraries</p>
+    <a href="#hero" class="back-top">&uarr; back to top</a>
+  </footer>
+
+  <!-- =========================================================
+       MODALS: LIGHTBOX & GIFT REVEAL
+       ========================================================= -->
+  <div id="lightbox-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Birthday photo viewer" hidden>
+    <div class="modal-backdrop" data-close-modal="lightbox-modal"></div>
+    <div class="lightbox-card">
+      <button class="modal-close" type="button" data-close-modal="lightbox-modal" aria-label="Close photo">&times;</button>
+      <div class="lightbox-media" id="lightbox-media"></div>
+      <div class="lightbox-info">
+        <span class="lightbox-tag" id="lightbox-tag">moment</span>
+        <h3 class="lightbox-title" id="lightbox-title"></h3>
+        <p class="lightbox-story" id="lightbox-story"></p>
+        <div class="lightbox-nav">
+          <button id="lb-prev" class="btn-ghost small-btn" type="button">&larr; Prev</button>
+          <span id="lb-counter" class="lb-counter">1 / 12</span>
+          <button id="lb-next" class="btn-ghost small-btn" type="button">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="gift-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Opened birthday gift" hidden>
+    <div class="modal-backdrop" data-close-modal="gift-modal"></div>
+    <div class="gift-modal-card">
+      <button class="modal-close" type="button" data-close-modal="gift-modal" aria-label="Close gift">&times;</button>
+      <div class="gift-modal-icon" id="gift-modal-icon">&#10022;</div>
+      <span class="section-tag" id="gift-modal-tag">Gift</span>
+      <h3 class="gift-modal-title" id="gift-modal-title"></h3>
+      <div class="gift-modal-body" id="gift-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
