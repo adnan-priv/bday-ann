@@ -98,7 +98,13 @@
     const base = photo.file.replace(/\.(jpg|jpeg|png|webp)$/i, "");
     const img = document.createElement("img");
     img.alt = photo.title;
-    img.loading = "lazy";
+    img.decoding = "async";
+    if (id === "bday-cover") {
+      img.loading = "eager";
+      img.fetchPriority = "high";
+    } else {
+      img.loading = "lazy";
+    }
     let idx = 0;
 
     img.addEventListener("error", () => {
@@ -640,19 +646,37 @@
   /* ---------------- Ambient Sparkles & Confetti Bursts ---------------- */
   const ambient = [];
   const bursts = [];
+  const prefersReducedMotion = Boolean(
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
 
   function initCanvas() {
     const canvas = $("#confetti-canvas");
+    if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    let w = (canvas.width = window.innerWidth);
-    let h = (canvas.height = window.innerHeight);
-    window.addEventListener("resize", () => {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-    });
+    let w = 0;
+    let h = 0;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = document.documentElement.clientWidth || window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = "100%";
+      canvas.style.height = "100%";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas, { passive: true });
+    window.addEventListener("orientationchange", resizeCanvas, { passive: true });
+
+    if (prefersReducedMotion) return;
 
     const colors = ["rgba(244,180,204,0.48)", "rgba(232,198,150,0.45)", "rgba(255,216,232,0.52)"];
-    for (let i = 0; i < 20; i += 1) {
+    const ambientCount = w < 640 ? 12 : 20;
+    for (let i = 0; i < ambientCount; i += 1) {
       ambient.push({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -701,6 +725,7 @@
   }
 
   function confettiBurst(x, y, count = 24) {
+    if (prefersReducedMotion) return;
     const palette = ["#e27fa3", "#f6bfd4", "#e7c38f", "#fff0f6", "#cf5d86", "#f2d6a8"];
     for (let i = 0; i < count; i += 1) {
       const a = Math.random() * Math.PI * 2;
@@ -744,13 +769,29 @@
 
     const mBtn = $("#mobile-menu-btn");
     const links = $("#nav-links");
-    mBtn.addEventListener("click", () => {
+    function closeNav() {
+      links.classList.remove("is-open");
+      mBtn.setAttribute("aria-expanded", "false");
+    }
+    mBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       const open = links.classList.toggle("is-open");
       mBtn.setAttribute("aria-expanded", String(open));
     });
     links.addEventListener("click", (e) => {
-      if (e.target.tagName === "A") { links.classList.remove("is-open"); mBtn.setAttribute("aria-expanded", "false"); }
+      if (e.target.tagName === "A") closeNav();
     });
+    document.addEventListener("click", (e) => {
+      if (links.classList.contains("is-open") && !links.contains(e.target) && !mBtn.contains(e.target)) {
+        closeNav();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeNav();
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 900) closeNav();
+    }, { passive: true });
 
     const fill = $("#scroll-progress-fill");
     window.addEventListener("scroll", () => {
